@@ -2,9 +2,9 @@
 
  #Names for added cultures
 
- venetic:0 "Venetken"
- venetic_prefix:0 "Venetic"
- venetic_collective_noun:1 "Venetkens"
+ # venetic:0 "Venetken"
+ # venetic_prefix:0 "Venetic"
+ # venetic_collective_noun:1 "Venetkens"
  romanoveneti:0 "Romano-Veneti"
  romanoveneti_prefix:0 "Romano-Veneti" 
  romanoveneti_collective_noun:0 "Veneti"
@@ -12,14 +12,14 @@
  liburnian:0 "Liburnian"
  liburnian_collective_noun:0 "Liburnians"
  liburnian_prefix:0 "Liburnian"
- oscan:0 "Oscan"
- oscan_collective_noun:0 "Oscans"
- oscan_prefix:0 "Osco"
+ # oscan:0 "Oscan"
+ # oscan_collective_noun:0 "Oscans"
+ # oscan_prefix:0 "Osco"
  proto_italic:0 "Weteljan"
  proto_italic_collective_noun:0 "Weteljos"
  proto_italic_prefix:0 "Weteljo"
- rhaetian:0 "Raetian"
- rhaetian_collective_noun:0 "Raeti"
+ # rhaetian:0 "Raetian"
+ # rhaetian_collective_noun:0 "Raeti"
 
  enetoian:0 "Enetoian"
  enetoian_collective_noun:0 "Enetoi"

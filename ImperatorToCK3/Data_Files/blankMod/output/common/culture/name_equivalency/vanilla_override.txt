@@ -29,7 +29,8 @@ hyacinth_male = {
 }
 joakim_male = {
 	Giuacchinu Joakim Jochim # vanilla
-	Alcimus Joachim Joacim jp2_Zioakin # converter
+	Alcimus # converter
+	Joachim Joacim jp2_Zioakin 
 }
 marcus_male = {
 	Marcas March Marchell Marco Marcu Marcus Marek Margh Margos Mark MA_rk Marko Markos Markos_regnal Markose Marku Markus Morcar Marchet Marcus_regnal Marc # vanilla
@@ -43,7 +44,8 @@ ptolemy_male = {
 }
 sigmund_male = {
 	Sigmund Siegmund Sigismond Sigismund Zikmund Zsigmond Zygmunt # vanilla
-	Segimund Sigimund Sigimunduz Sigimundu Sigimund Sigimuntu Cikimuntu Sikimuntu # converter
+	Segimund # converter
+	Sigimund Sigimunduz Sigimundu Sigimund Sigimuntu Cikimuntu Sikimuntu 
 }
 tiberius_male = {
 	Tiberius Tiberios # vanilla
@@ -52,14 +54,15 @@ tiberius_male = {
 }
 vishtasb_male = {
 	Vishtasb VI_S_tap # vanilla
-	Goshtasb GoS_tasp Vishtaspah Hystaspes Vishtasb_Vishtasb # converter
+	Goshtasb GoS_tasp # vanilla
+	Vishtasb_Vishtasb # converter
+	Vishtaspah Hystaspes 
 }
 goshtasb_male = {  } # Keep empty
 berthold_male = {
-	# vanilla
-	Berthgualt Berthwallt Berthoald  Berthold Bertold Bertoldo
-	# converter
-	Pertolt Berchtwald Berctwald Berhtwald Berhtawald
+	Berthgualt Berthwallt Berthoald  Berthold Bertold Bertoldo# vanilla
+	Pertolt # converter
+	Berchtwald Berctwald Berhtwald Berhtawald
 
 }
 hector_male = {
@@ -100,7 +103,8 @@ jacob_male = {
 	Chaacko Chaime Giacomo Giacopo Hamish Iacob Iacobus Iacopo Iago Iakobos Iakov Jaakoppi Jacco Jacme Jacob Jacopo Jacopu Jachum Jakov Jacques Jagu Jaime JA_kob Jakob Jaksa Jakub Jakue Jakusz James JA_picu Jaques Jaume KO_pke Lapo Puccio SE_amas Yaakov Ya_qob Ya_qub Yaqub Jacopone
 	
 	# converter
-    Jacop Kepke Jacomo Yacob jp_Yakobu jp2_Jacobu Yagov
+    Jacop Kepke 
+    Jacomo Yacob jp_Yakobu jp2_Jacobu Yagov
 }
 
 
@@ -111,7 +115,8 @@ alexandra_female = {
 }
 anna_female = {
 	Ana Anah Anna Annah Annamma Anne Annes # vanilla
-	Hannah Hanna jp_Ana jp2_Ana # converter
+	Hannah Hanna # converter
+	jp_Ana jp2_Ana 
 }
 brigid_female = {
 	# vanilla
@@ -122,7 +127,8 @@ brigid_female = {
 }
 ingeborg_female = {
 	Ingeborg IngebjO_rg IngibjO_rg # vanilla
-	Ingiburg IngbjO_rg Ingebjorg Inguburg # converter
+	Ingiburg IngbjO_rg Ingebjorg# converter 
+	Inguburg 
 }
 melisende_female = {
 	Melisende ME_lisande ME_lisende MelisE_nda Melisant Melissa # vanilla
@@ -138,19 +144,21 @@ hildegarde_female = {
 elisabeth_female = {
  Aaleyaamma AlZ_bEE_ta Beileag Bet EisabE_u Elesbed ElisabE_ta Elisabet ElI_sabet Elisabeta Elisabeth Elisabetta Elisaued Elisaveta Elizabeta Elizabeth E_lizabeth Elspeth ElZ_bieta ErzsE_bet Ilizabith Isabeau Isabel Isabela IsabE_la Isabella Isabelle IsabE_u Isobel Lillias Lise Lisebet Lys Sabela Uusbail Yelizaveta Ysabel Ysbail Zabel Lisabetta
  # Vanilla
- Elisapeth Elispet Ispel # IRToCK3 
- cpt_Ilisabek jp_Erizabetsu jp2_Erisabetu 
+ Elisapeth # IRToCK3 
+ cpt_Ilisabek jp_Erizabetsu jp2_Erisabetu Elispet Ispel
  }
 baldwin_male = { Baldewin Baldoen Baldovino Balduin Baldwin BaudoI_n Baudouin Boudewijn Paltuin # Vanilla
 Baldwini Balthawiniz Balthawinir Balthawini Baldawin Balithavini Balidhavini Balitavini Palitawini Palitavini jp_Ba_doinyu jp2_Baruduinu }
-benedict_male = { BBenedek Benedetto Benedict Benedict_regnal Benedictus Benedictus_regnal Beneitu Benedikt Beneke BeneS_ Beneset Benet Bengt Benito Benoiet BenoI_t Binidittu Budoc Budic Budog Banadetg Benedykt # Vanilla
-PE_nE_kE_ jp2_Benedzitu }
+benedict_male = { Benedek Benedetto Benedict Benedict_regnal Benedictus Benedictus_regnal Beneitu Benedikt Beneke BeneS_ Beneset Benet Bengt Benito Benoiet BenoI_t Binidittu Budoc Budic Budog Banadetg Benedykt # Vanilla
+PE_nE_kE_ 
+jp2_Benedzitu }
 bernard_male = { Benno BE_rard Berardo Bernaldu Bernard Barnaerd BernA_t Bernardin Bernardino Bernardo Bernardu Bernart Bernat Bernd Bernead Bernhard Birnardu # Vanilla
 Beranhart Beornheard }
 nicholas_male = { Cailean Calum Claes Claus Colin ColmA_n Columb MikoL_aj MikolA_S_ MikulA_S_ Niccolino NiccolO_ Nicholas Nicholas_regnal Nicholaus Niclaes Nicolas Nicolau Niels Nigola Niklas Nikola Nikolaos Nikolaus Nikolitza NikollE_ Nikoloz Nils NicolA_ MiklO_s Nicolaus Nicolaus_regnal # Vanilla
 dmt_Nikolaos cpt_Nikolaos jp_Nikorau jp2_Nicorau }
 dietmar_male = { Dietmar Detmar Thietmar Tymmeke # Vanilla
- Tetmar Theudomeraz Theudumar TheudumE_r Theodemiro Thiudamers Theodemirus Theodemiros Thydmer Tzydmer Theudemeres Thiotmar Theodomer Thiudamer Thedumira Tedumira Tautomera Teodemiro }
+ Tetmar 
+ Theudomeraz Theudumar TheudumE_r Theodemiro Thiudamers Theodemirus Theodemiros Thydmer Tzydmer Theudemeres Thiotmar Theodomer Thiudamer Thedumira Tedumira Tautomera Teodemiro }
 theodoric_male = {
 Theoderic Theoderich # Vanilla
 Theoteric # IRToCK3
@@ -162,22 +170,27 @@ ekkehard_male = { Ekkehard Eggerd # Vanilla
 Ekkert # IRToCK3
 Eggahard E_ggjuhardu Aggjuhardu }
 frederick_male = { BedR_ich Fadrique Federico Federigo Fidiricu FrE_dE_ric Frederick Frederico Frederik Fredrik Friedrich FriT_rI_kr Rieti Fadri Frideric # Vanilla
-Freterik Frithuriks Frithareiks Fritharicus Phritharikos Fridric Fridrich Frithuric Frithareic Prithurika Pidhuriga Piriturika Pirituritca jp_Furederiku jp2_Furedericu Fritarico }
+Freterik 
+Frithuriks Frithareiks Fritharicus Phritharikos Fridric Fridrich Frithuric Frithareic Prithurika Pidhuriga Piriturika Pirituritca jp_Furederiku jp2_Furedericu Fritarico }
 gerald_male = { 
 Garalt Garibald Garibaldo Garipald Gehrke Gerald Geraldo Gerallt Geralt Gerard GE_rard Gerardo Geraud GE_raud Gerbald Gerhard Gerold Gherardo Ghert Gierolt Girard Girardu Girart Guerau Guiral Guiraud Guitart Xerardo Xerardu # Vanilla
-KE_rke Kerolt Chert Gaizawalda Gejavalla Gecavalla Kaicawalita Kaicavalita }
+KE_rke Kerolt Chert 
+Gaizawalda Gejavalla Gecavalla Kaicawalita Kaicavalita }
 gunther_male = { GU_nther Gunzelin # Vanilla
 Kunzelin Kynther  # IRToCK3
 GonA_riu Gunnar Gunnare Gunnarr Gunthiharjaz Gunthiharjar Guntha Gunthiharya Gundihariya Guntihariya Kuntikariya }
 godfrey_male = { Gausfred Geoffrey Geoffroy Geofroi Godafres Godfrey GO_dke Godefroi Godefroy Godfried Goffredo Goffredu Gofraid Gotfred Gottfried Gottifredo Gottofredo Guffredu GuT_friT_ GuT_frI_T_r Guthfrith JaufrE_ Jaufret JofrE_ SE_afra Sieffre SiothrU_n # Vanilla 
-Ketke Gefrei }
+Ketke 
+Gefrei }
 laurence_male = { Lars LaurE_nC_ Laurence Laurentios Laurentiu Laurentu Laurentz Lauri LloriA_n Lorens Lorenz Lorenzo LourenC_o Lourenzo Lurenzu Wawrzyniec Lurainz # Vanilla
 LO_rentz jp2_Raurenciu
 }
 lambert_male = { Lambert Lamberto Lambertu Lembert Lantpert # Vanilla 
-Lempert Londberct Landaberht }
+Lempert 
+Londberct Landaberht }
 john_male = { Chuan Gian Giano Giovanni Giuanne Giuvanni Gjon HanuS_ Hovhannes Iain Iehan Ieuan Ioan Ioane Ioann Ioannes Ioannes_regnal IO_annE_s Iuan Ivan IvaniS_ JA_nos Jan JanisL_aw Janis Janko Janos Janusz Jean Jehan JoA_o Joan Joanes Joannes Johan Johann Johannes John Jon Jovan Juan Juanne Juvven SeA_n SeoA_n Vanni Yahya Yohannaan Yohannan Youkhanna Yuhanna Yunanis XoA_n Xuan Gion Giovan # Vanilla
-JO_ann Zuane Zuan Zuann Zuanne Zuano cpt_Ioannes cpt_Iohannes Yoan jp_Yohane jp2_Johane Yowann }
+JO_ann 
+Zuane Zuan Zuann Zuanne Zuano cpt_Ioannes cpt_Iohannes Yoan jp_Yohane jp2_Johane Yowann }
 isidoros_male = { Isidoros Isidor Isidoro Isidoro_regnal # Vanilla 
 cpt_Isidoros }
 ludolf_male = { Ludolf Liudolf Liudulf Lutolf # Vanilla 
@@ -189,13 +202,15 @@ Hludhari Hludhar Hlothhere
 }
 clotaire_male = {  } # Moved 
 louis_male = { Alois Alvise Clydog Lajos Lluis LluI_s Lodewijk Lodovico LoI_s Loui Louis LouI_s Loys Ludovico Luduvicu Ludvig LudvI_k Ludwig Luiggi Luigi Luis Duitg Ludivic # Vanilla
-Lutwik Kluto-wig Hludawig Clovis jp_Kurodobiku jp2_Curodowicu }
+Lutwik 
+Kluto-wig Hludawig Clovis jp_Kurodobiku jp2_Curodowicu }
 magnus_male = { 
 Magnus Megistos Magne MagnU_s Magnasch # Vanilla
 Magno Maknus jp2_Magunu }
 ralph_male = { 
 Radke Radolf Radulf Radulfo Ralf Ralph RE_dwulf Randolf Randolph Raolf Raoul Rodolf Rodolfo Rodolfino Rodulfu Rudolf Rudolfu Raduolf # Vanilla
-Pandulf Ratke Rutolf Raduolf Redawulfaz Redavulva Redavulla Redavuluva Eretawulpa Eretavulpa }
+Pandulf Ratke Rutolf 
+Redawulfaz Redavulva Redavulla Redavuluva Eretawulpa Eretavulpa }
 reinbern_male = { Reinbern Reginbern # Vanilla 
 Rekinpern Rojnpern }
 renard_male = { Reineke Reinhard Renard Renhard # Vanilla 
@@ -213,9 +228,11 @@ Sigberct Sigeberht Sigebryht Sigiberht Sigiberhtaz Sigiberta Sigibetta Cikiperta
 sigurd_male = { Sigurd SigurT_r Sigward Sikard Siward Siweard Sjoerd # Vanilla 
 Sigeweard Sigiwarduz Sigiwardur Sigivardu Sigivaddu Sigivartu Cikiwartu Sikivartu }
 victor_male = { Biktor Uther Uthyr Victor Victor_regnal Viktor Vittore Vittorio Vittoriu Wecta # Vanilla
-Fecta jp_Bikutoryu jp2_Bitorju }
+Fecta 
+jp_Bikutoryu jp2_Bitorju }
 ulf_male = { Guelfo Guelph Ulf Ulfo Ulfr Ulv Wulf Wulff Welf U_lfr # Vanilla 
-Fulff Wulfer Wlkwos Wulfila Ulphilas Wolfila Ulfila }
+Fulff 
+Wulfer Wlkwos Wulfila Ulphilas Wolfila Ulfila }
 adela_female = { Adela AdE_la AdE_le Addila Adelah Adele Adelia Alena Adala # Vanilla
 Attila Atalia
 }
@@ -225,7 +242,8 @@ Atelhojt }
 agnes_female = { Agne Agnes A_gnes AgnE_s Agnese Agnieszka A_ine Aines AinE_s Annest Auni InEEs InE_s Nest Nesta Uunis # vanilla
 Aknes jp_Agune jp2_Agune Anes }
 beatrice_female = { Beatrice BE_atrice Beathoc Beatrijs Beatritz Beatriu Beatrix BE_atrix Beatriz Beitris Bia Brethoc Brites # Vanilla 
-Peatrix Pia jp2_Beaturisu }
+Peatrix Pia 
+jp2_Beaturisu }
 margaret_female = { MA_irgred Maisie Marared Margalida Margaret Margareta MargarE_ta Margarete Margarid Margarida Margarita Margherita Margred Margrete Margrethe Margrud Marguarite Marguerite Peigi Magreta Margery # Vanilla
 jp_Ma_gareta jp2_Marugareta Merrit Merrerit }
 ulfhild_female = { Ulfhild Wulfhild Wulfhilde U_lfhildr # Vanilla
@@ -233,7 +251,7 @@ Fulfhilt # IRToCK3
 Wulfahildiz Vulvahilli Vullahilli Vuluvahilli Wulpakiliti Vulpakiliti }
 catherine_female = { 
 CaitilI_n Caitrion Catalina Catarina Cateline Caterina Catherine Catherine_regnal CathE_rine Catrin Catriona CatrI_ona Ecatarina Ekaterina Kaarina Karin Katalin Katalina Katarina Katarzyna KateR_ina Katharina Kathrijne Katranide Katrien Katrine Ketevan Nienke Yekaterina Catrina # Vanilla
-Katherine cpt_Kattrin Caterin jp_Katarina jp2_Cotarina Cadrin }
+cpt_Kattrin Caterin jp_Katarina jp2_Cotarina Cadrin }
 thomasa_female = { 
 Thomasa Tam Tamasin Tami Tammy Tamsin Tamsyn Tamzin Tomasina # Vanilla
 Thomasina }
@@ -273,7 +291,7 @@ Anders AndrA_s AndrE_ AndrE_s Andrea Andreas Andrei Andrew Andrew_regnal Andria 
 cpt_Andreas Andres jp_Anzurea jp2_Andurea Andruw }
 david_male = { 
 DabI_d Dabuut Daevit Dafydd Da_oud Daoud Daouda Da_ud Dauid DA_vi Davi David Davide Davit Davud Davyd Dawit Dawud Deui Dewi Tuokko # Vanilla
-Davidh jp2_Dabidu Dewidh Dawid }
+Davidh jp2_Dabidu Dewidh Dawidh }
 thomas_male = { Tam Tam_as TamA_s Ta_mhas Th_amhais Thoma Thomas Thomas_regnal Tohmas Tomas TomA_s TomajE_ Tomasz Tommaso Tommasu Tomo Tomos Touma Toumas Tovmas Tumasi Tumasch # Vanilla 
 jp_Toma jp2_Toma }
 valentin_male = { Ualan Valenti Valentin Valentino Valintinu Walan Walenty Valantin # Vanilla 
@@ -281,7 +299,7 @@ jp_Barenchinu jp2_Barencinu }
 vincent_male = { C_enE_k Pizente VicenC_ Vicente Vincenne Vincent Vincenzo Vissente Wincenty Vincenz # Vanilla 
 jp_Binsenchiyu jp2_Bisencinu }
 alstan_male = { Alstan E_lfstan E_thelstan Elystan # Vanilla
-Alstan Alston Athelstan Athelston Attelstane Ethelston A_dhilstan }
+Alston Athelstan Athelston Attelstane Ethelston A_dhilstan }
 bernard_male = { Benno BE_rard Berardo Bernaldu Bernard Barnaerd BernA_t Bernardin Bernardino Bernardo Bernardu Bernart Bernat Bernd Bernead Bernhard Birnardu # Vanilla 
 Pernhart Beranhart # IRToCK3
 Beornheard Bernuharduz Bernuhardu Bennuhaddu Berunuhartu Perunukartu }
@@ -298,7 +316,7 @@ cpt_Mikhael MicA_l jp_Mikaeru jp2_Mikeu }
 marcus_male = { Marcas March Marchell Marco Marcu Marcus Marek Margh Margos Mark MA_rk Marko Markos Markos_regnal Markose Marku Markus Morcar Marchet Marcus_regnal Marc # Vanilla
 cpt_Markos jp_Maruku jp2_Marucu Moarch }
 august_male = { August Augusto Augustu Austu Auust Awgustin Awst # Vanilla 
-Owst A_gost  } 
+Owst A_gost } 
 aaron_male = { Aaron AarO_n Haroun Harun # vanilla
 Aron }
 augustine_male = { Agostino Agustin AugustI_n Augustin Augustine Augustine_regnal Austinu # Vanilla 
