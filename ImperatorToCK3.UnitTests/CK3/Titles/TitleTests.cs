@@ -203,6 +203,42 @@ public class TitleTests {
 	}
 
 	[Fact]
+	public void CountyCapitalBaronyIsOutputFirstAmongDeJureVassals() {
+		// The first barony in a county block is the county capital in CK3, so it is the barony that has to
+		// be output first. Its id is deliberately the last one alphabetically.
+		var reader = new BufferedReader(
+			"b_zzz_capital = { province = 1 }\n" +
+			"b_aaa = { province = 2 }\n" +
+			"b_mmm = { province = 3 }"
+		);
+		var titles = new Title.LandedTitles();
+		var county = titles.Add("c_test");
+		county.LoadTitles(reader, colorFactory);
+
+		Assert.Equal((ulong)1, county.CapitalBaronyProvinceId);
+
+		var outputIds = county.DeJureVassalsForOutput.Select(vassal => vassal.Id).ToArray();
+
+		// Ordering by id alone would put b_aaa first, which would silently move the county capital.
+		Assert.Equal(["b_zzz_capital", "b_aaa", "b_mmm"], outputIds);
+	}
+
+	[Fact]
+	public void DeJureVassalsOfHigherTitlesAreStillOutputInIdOrder() {
+		var reader = new BufferedReader(
+			"c_zzz = {}\n" +
+			"c_aaa = {}"
+		);
+		var titles = new Title.LandedTitles();
+		var duchy = titles.Add("d_test");
+		duchy.LoadTitles(reader, colorFactory);
+
+		var outputIds = duchy.DeJureVassalsForOutput.Select(vassal => vassal.Id).ToArray();
+
+		Assert.Equal(["c_aaa", "c_zzz"], outputIds);
+	}
+
+	[Fact]
 	public void WarningIsLoggedWhenSettingDevelopmentLevelToBaronyTitle() {
 		var titles = new Title.LandedTitles();
 		var barony = titles.Add("b_barony");
@@ -684,6 +720,121 @@ public class TitleTests {
 		county.SetHolder(king, date); // county is a lower title of the king
 
 		Assert.Equal("k_kingdom", county.GetRealmOfRank(TitleRank.kingdom, date)!.Id);
+	}
+
+	[Fact]
+	public void GetRealmOfRankWithHolderIndexMatchesScanForHigherTitleOfSameRuler() {
+		var titles = new Title.LandedTitles();
+		var date = new Date(476, 1, 1);
+
+		var kingdom = titles.Add("k_kingdom");
+		var county = titles.Add("c_county");
+
+		var king = new CK3CharacterTests.CK3CharacterBuilder()
+			.WithImperatorCharacter(new Character(2))
+			.Build();
+		kingdom.SetHolder(king, date);
+		county.SetHolder(king, date);
+
+		var index = titles.BuildTitlesByHolderIdIndex(date);
+
+		Assert.Equal("k_kingdom", county.GetRealmOfRank(TitleRank.kingdom, date, index)!.Id);
+	}
+
+	[Fact]
+	public void GetRealmOfRankWithHolderIndexPicksHighestRankLikeTheScan() {
+		var titles = new Title.LandedTitles();
+		var date = new Date(476, 1, 1);
+
+		var empire = titles.Add("e_empire");
+		var kingdom = titles.Add("k_kingdom");
+		var county = titles.Add("c_county");
+
+		var ruler = new CK3CharacterTests.CK3CharacterBuilder()
+			.WithImperatorCharacter(new Character(2))
+			.Build();
+		empire.SetHolder(ruler, date);
+		kingdom.SetHolder(ruler, date);
+		county.SetHolder(ruler, date);
+
+		var index = titles.BuildTitlesByHolderIdIndex(date);
+
+		// The highest title of the holder is the empire, so it is the one explored and the
+		// empire is resolved through it.
+		Assert.Equal("e_empire", county.GetRealmOfRank(TitleRank.empire, date)!.Id);
+		Assert.Equal("e_empire", county.GetRealmOfRank(TitleRank.empire, date, index)!.Id);
+
+		// The kingdom is not reachable, because only the highest title of the holder is explored.
+		Assert.Null(county.GetRealmOfRank(TitleRank.kingdom, date));
+		Assert.Null(county.GetRealmOfRank(TitleRank.kingdom, date, index));
+	}
+
+	[Fact]
+	public void GetRealmOfRankWithHolderIndexResolvesTieLikeTheScan() {
+		var titles = new Title.LandedTitles();
+		var date = new Date(476, 1, 1);
+
+		var firstKingdom = titles.Add("k_first");
+		var secondKingdom = titles.Add("k_second");
+		var county = titles.Add("c_county");
+
+		var ruler = new CK3CharacterTests.CK3CharacterBuilder()
+			.WithImperatorCharacter(new Character(2))
+			.Build();
+		firstKingdom.SetHolder(ruler, date);
+		secondKingdom.SetHolder(ruler, date);
+		county.SetHolder(ruler, date);
+
+		var index = titles.BuildTitlesByHolderIdIndex(date);
+
+		// Both kingdoms have the same rank, so the first one in collection order wins.
+		Assert.Equal("k_first", county.GetRealmOfRank(TitleRank.kingdom, date)!.Id);
+		Assert.Equal("k_first", county.GetRealmOfRank(TitleRank.kingdom, date, index)!.Id);
+	}
+
+	[Fact]
+	public void GetRealmOfRankWithHolderIndexReflectsTheIndexItWasGiven() {
+		var titles = new Title.LandedTitles();
+		var date = new Date(476, 1, 1);
+
+		var kingdom = titles.Add("k_kingdom");
+		var county = titles.Add("c_county");
+		var ruler = new CK3CharacterTests.CK3CharacterBuilder()
+			.WithImperatorCharacter(new Character(2))
+			.Build();
+		county.SetHolder(ruler, date);
+
+		// The index is built before the kingdom receives its holder, so it cannot see the kingdom.
+		// Callers that reuse an index are responsible for building it for the state they query,
+		// which is what the de jure setup does.
+		var index = titles.BuildTitlesByHolderIdIndex(date);
+		kingdom.SetHolder(ruler, date);
+
+		Assert.Null(county.GetRealmOfRank(TitleRank.kingdom, date, index));
+		Assert.Equal("k_kingdom", county.GetRealmOfRank(TitleRank.kingdom, date)!.Id);
+	}
+
+	[Fact]
+	public void BuildTitlesByHolderIdIndexGroupsTitlesInCollectionOrderAndSkipsHolderlessOnes() {
+		var titles = new Title.LandedTitles();
+		var date = new Date(476, 1, 1);
+
+		var county = titles.Add("c_county");
+		var kingdom = titles.Add("k_kingdom");
+		titles.Add("d_holderless");
+
+		var ruler = new CK3CharacterTests.CK3CharacterBuilder()
+			.WithImperatorCharacter(new Character(2))
+			.Build();
+		county.SetHolder(ruler, date);
+		kingdom.SetHolder(ruler, date);
+
+		var index = titles.BuildTitlesByHolderIdIndex(date);
+
+		Assert.Single(index);
+		Assert.True(index.ContainsKey(ruler.Id));
+		Assert.Equal(new[] { "c_county", "k_kingdom" }, index[ruler.Id].Select(t => t.Id));
+		Assert.DoesNotContain(index.Values.SelectMany(t => t), t => t.Id == "d_holderless");
 	}
 
 	[Fact]

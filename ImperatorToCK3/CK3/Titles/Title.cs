@@ -1062,7 +1062,20 @@ internal sealed partial class Title : IPDXSerializable, IIdentifiable<string> {
 	}
 
 	private readonly TitleCollection deJureVassals = [];
-	[SerializeOnlyValue] public IReadOnlyTitleCollection DeJureVassals => deJureVassals; // DIRECT de jure vassals
+	[commonItems.Serialization.NonSerialized]
+	public IReadOnlyTitleCollection DeJureVassals => deJureVassals; // DIRECT de jure vassals
+
+	// De jure vassals are output in a stable order: for a county, the capital barony comes first and the
+	// rest follow by id. The order of the collection itself depends on the order in which de jure lieges
+	// happen to be assigned, and some of that work runs in parallel, so serializing the collection directly
+	// would produce a different file on every run.
+	// The capital barony has to be first because a county has no "capital" key in CK3: the first barony in
+	// the county block is the county capital (see CapitalBaronyId, which is filled the same way when parsing).
+	[SerializeOnlyValue]
+	public IEnumerable<Title> DeJureVassalsForOutput =>
+		deJureVassals
+			.OrderBy(vassal => vassal.Id == CapitalBaronyId ? 0 : 1)
+			.ThenBy(vassal => vassal.Id, StringComparer.Ordinal);
 	public Dictionary<string, Title> GetDeJureVassalsAndBelow() {
 		return GetDeJureVassalsAndBelow("bcdkeh");
 	}
@@ -1399,6 +1412,19 @@ internal sealed partial class Title : IPDXSerializable, IIdentifiable<string> {
 		return titleToReturn;
 	}
 	public Title? GetRealmOfRank(TitleRank realmRank, Date ck3BookmarkDate) {
+		return GetRealmOfRank(realmRank, ck3BookmarkDate, titlesByHolderId: null);
+	}
+
+	/// <summary>
+	/// Looks up the realm of the given rank for the title's holder.
+	/// </summary>
+	/// <param name="titlesByHolderId">
+	/// Optional index of holder ID to the titles held by that holder, in collection order.
+	/// When supplied, the search for higher titles of the holder avoids scanning the whole
+	/// title collection; the results are identical because the index preserves collection order.
+	/// </param>
+	internal Title? GetRealmOfRank(TitleRank realmRank, Date ck3BookmarkDate,
+		IReadOnlyDictionary<string, List<Title>>? titlesByHolderId) {
 		var holderId = GetHolderId(ck3BookmarkDate);
 		if (holderId == "0") {
 			return null;
@@ -1420,8 +1446,19 @@ internal sealed partial class Title : IPDXSerializable, IIdentifiable<string> {
 		// case: title is independent
 		var higherTitlesOfHolder = new List<Title>();
 		TitleRank? highestTitleRank = null;
-		foreach (var title in parentCollection) {
-			if (title.GetHolderId(ck3BookmarkDate) != holderId || title.Rank <= Rank) {
+		IEnumerable<Title> candidateTitles;
+		if (titlesByHolderId is null) {
+			candidateTitles = parentCollection;
+		} else if (!titlesByHolderId.TryGetValue(holderId, out var titlesHeldByHolder)) {
+			return null;
+		} else {
+			candidateTitles = titlesHeldByHolder;
+		}
+		foreach (var title in candidateTitles) {
+			if (title.Rank <= Rank) {
+				continue;
+			}
+			if (titlesByHolderId is null && title.GetHolderId(ck3BookmarkDate) != holderId) {
 				continue;
 			}
 			higherTitlesOfHolder.Add(title);
@@ -1440,7 +1477,7 @@ internal sealed partial class Title : IPDXSerializable, IIdentifiable<string> {
 			if (title.Rank == realmRank) {
 				return title;
 			}
-			var realm = title.GetRealmOfRank(realmRank, ck3BookmarkDate);
+			var realm = title.GetRealmOfRank(realmRank, ck3BookmarkDate, titlesByHolderId);
 			if (realm is not null) {
 				return realm;
 			}
